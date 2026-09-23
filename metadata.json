@@ -1,0 +1,8 @@
+{
+  "name": "ParsSiteFinal",
+  "description": "سامانه‌ها، مشاوره و آموزش تخصصی مدیریت و سبد پروژه‌های سازمانی",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,871 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  html[lang="en"] * {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   LIGHT THEME: CONTROLLED TRANSPARENCY FOR SOLID DARK BOXES
+   Converts 100% opaque solid dark/black/eggplant surfaces into slightly translucent
+   surfaces so the background is slightly visible while maintaining perfect contrast & readability.
+   Strictly scoped to Light Theme only (:not(.dark):not(.glass-blue)).
+   ========================================================================== */
+
+html:not(.dark):not(.glass-blue) section.bg-slate-900 {
+  background-color: rgba(15, 23, 42, 0.90) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(51, 65, 85, 0.5) !important;
+}
+
+html:not(.dark):not(.glass-blue) div.bg-gradient-to-r.from-slate-900.via-slate-800.to-slate-950 {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.90), rgba(30, 41, 59, 0.88), rgba(2, 6, 23, 0.92)) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(51, 65, 85, 0.5) !important;
+}
+
+html:not(.dark):not(.glass-blue) div.bg-slate-900.text-white {
+  background-color: rgba(15, 23, 42, 0.89) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-color: rgba(51, 65, 85, 0.55) !important;
+}
+
+html:not(.dark):not(.glass-blue) div.bg-gradient-to-br.from-pink-950\/60.to-slate-800 {
+  background-image: linear-gradient(to bottom right, rgba(80, 7, 36, 0.74), rgba(30, 41, 59, 0.84)) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  border: 1px solid rgba(236, 72, 153, 0.25) !important;
+}
+
+html:not(.dark):not(.glass-blue) footer.bg-slate-950 {
+  background-color: rgba(2, 6, 23, 0.92) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-top: 1px solid rgba(30, 41, 59, 0.7) !important;
+}
+
+html:not(.dark):not(.glass-blue) section.bg-slate-900 .bg-slate-800\/70,
+html:not(.dark):not(.glass-blue) div.bg-slate-900 .bg-slate-800\/80 {
+  background-color: rgba(30, 41, 59, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+/* ==========================================================================
+   GLOBAL BRAND-ALIGNED DARK MODE SYSTEM
+   Maintains 100% layout, positions, sizes, and elements.
+   Applies only color transformations based on company brand identity.
+   ========================================================================== */
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Smooth color transitions without layout shift */
+body,
+header,
+nav,
+footer,
+div,
+section,
+button,
+span,
+p,
+h1,
+h2,
+h3,
+h4,
+input,
+textarea {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+/* Dark Mode Scrollbar */
+html.dark ::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* 1. Surfaces & Backgrounds */
+html.dark body,
+html.dark .bg-slate-50 {
+  background-color: #090d16 !important;
+}
+
+html.dark .bg-slate-50\/20,
+html.dark .bg-slate-50\/25,
+html.dark .bg-slate-50\/40,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70 {
+  background-color: rgba(9, 13, 22, 0.75) !important;
+}
+
+html.dark .bg-white {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-white\/50,
+html.dark .bg-white\/60,
+html.dark .bg-white\/70,
+html.dark .bg-white\/80 {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+}
+
+html.dark .bg-white\/90,
+html.dark .bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.95) !important;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #162032 !important;
+}
+
+html.dark .bg-slate-100\/70,
+html.dark .bg-slate-100\/80 {
+  background-color: rgba(22, 32, 50, 0.8) !important;
+}
+
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #162032 !important;
+}
+
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #1e293b !important;
+}
+
+html.dark .hover\:bg-white\/50:hover {
+  background-color: rgba(30, 41, 59, 0.6) !important;
+}
+
+/* 2. Borders & Dividers */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/60,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90 {
+  border-color: #1e293b !important;
+}
+
+html.dark .border-slate-300 {
+  border-color: #2e3d55 !important;
+}
+
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b !important;
+}
+
+/* 3. Text Contrast & Typographic Hierarchy */
+html.dark .text-slate-950,
+html.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-slate-400 {
+  color: #8896ab !important;
+}
+
+html.dark .hover\:text-slate-900:hover,
+html.dark .group:hover .group-hover\:text-slate-900 {
+  color: #ffffff !important;
+}
+
+html.dark .hover\:text-slate-800:hover {
+  color: #f8fafc !important;
+}
+
+html.dark .hover\:text-slate-700:hover {
+  color: #f1f5f9 !important;
+}
+
+/* 4. Brand Palette Adaptation (Pars Magenta / Plum / Rose) */
+html.dark .bg-pink-50,
+html.dark .bg-pink-50\/20,
+html.dark .bg-pink-50\/30,
+html.dark .bg-pink-50\/40,
+html.dark .bg-pink-50\/50,
+html.dark .bg-pink-50\/60 {
+  background-color: rgba(219, 39, 119, 0.12) !important;
+}
+
+html.dark .bg-pink-100 {
+  background-color: rgba(219, 39, 119, 0.22) !important;
+}
+
+html.dark .border-pink-100,
+html.dark .border-pink-200,
+html.dark .border-pink-200\/80 {
+  border-color: rgba(219, 39, 119, 0.35) !important;
+}
+
+html.dark .text-pink-950,
+html.dark .text-pink-900 {
+  color: #fce7f3 !important;
+}
+
+html.dark .text-pink-800 {
+  color: #fbcfe8 !important;
+}
+
+html.dark .text-pink-700 {
+  color: #f472b6 !important;
+}
+
+html.dark .hover\:text-pink-900:hover,
+html.dark .hover\:text-pink-800:hover {
+  color: #fce7f3 !important;
+}
+
+/* 5. Subtle Neon Highlights (Soft Glow, Never Cyberpunk) */
+/* Active Nav Item */
+html.dark .bg-pink-100.border-pink-200\/80 {
+  background-color: rgba(219, 39, 119, 0.25) !important;
+  border-color: rgba(219, 39, 119, 0.6) !important;
+  box-shadow: 0 0 10px rgba(219, 39, 119, 0.3) !important;
+}
+
+/* Important Brand Icons */
+html.dark .text-pink-600,
+html.dark .text-pink-500 {
+  filter: drop-shadow(0 0 4px rgba(219, 39, 119, 0.35));
+}
+
+/* Buttons with bg-slate-900 in Dark Mode */
+html.dark button.bg-slate-900,
+html.dark a.bg-slate-900 {
+  background-color: #162032 !important;
+  border: 1px solid #2e3d55 !important;
+}
+
+html.dark button.bg-slate-900:hover,
+html.dark a.bg-slate-900:hover {
+  background-color: #1e293b !important;
+  border-color: rgba(219, 39, 119, 0.5) !important;
+  box-shadow: 0 0 12px rgba(219, 39, 119, 0.25) !important;
+}
+
+/* Dark Sections and Cards in Dark Mode */
+html.dark section.bg-slate-900,
+html.dark div.bg-slate-900.text-white {
+  background-color: #0b1120 !important;
+  border: 1px solid #1e293b !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Input Fields in Dark Mode */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #162032 !important;
+  color: #f8fafc !important;
+  border-color: #2e3d55 !important;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  border-color: #db2777 !important;
+  box-shadow: 0 0 0 2px rgba(219, 39, 119, 0.25) !important;
+}
+
+/* Chatbot Floating Action Button Glow in Dark Mode */
+html.dark .fixed.bottom-5 button.bg-slate-900,
+html.dark .fixed.bottom-6 button.bg-slate-900 {
+  box-shadow: 0 0 16px rgba(219, 39, 119, 0.35) !important;
+}
+
+/* ==========================================================================
+   GLASS BLUE (آبی شیشه‌ای) THEME SYSTEM
+   Calm, professional deep blue background with elegant frosted glass surfaces.
+   Maintains 100% layout, positions, sizes, and spacing.
+   ========================================================================== */
+
+html.glass-blue {
+  color-scheme: dark;
+}
+
+/* Scrollbar for Glass Blue */
+html.glass-blue ::-webkit-scrollbar-track {
+  background: #081322;
+}
+
+html.glass-blue ::-webkit-scrollbar-thumb {
+  background: #1b3558;
+  border-radius: 9999px;
+}
+
+html.glass-blue ::-webkit-scrollbar-thumb:hover {
+  background: #254a7b;
+}
+
+/* 1. Global Background (Deep Calm Professional Blue) */
+html.glass-blue body,
+html.glass-blue .bg-slate-50 {
+  background: #0a1728 radial-gradient(circle at 50% 0%, #152d4e 0%, #0c1b30 50%, #081220 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* 2. Frosted Blue Glass Surfaces (Semi-transparent with backdrop blur) */
+html.glass-blue .bg-white {
+  background-color: rgba(14, 32, 58, 0.68) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-color: rgba(96, 165, 250, 0.22) !important;
+  box-shadow: 0 4px 20px -2px rgba(2, 8, 20, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html.glass-blue .bg-white\/90,
+html.glass-blue .bg-white\/95 {
+  background-color: rgba(14, 32, 58, 0.82) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-color: rgba(96, 165, 250, 0.24) !important;
+}
+
+html.glass-blue .bg-white\/80,
+html.glass-blue .bg-white\/70,
+html.glass-blue .bg-white\/60,
+html.glass-blue .bg-white\/50 {
+  background-color: rgba(14, 32, 58, 0.6) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-color: rgba(96, 165, 250, 0.2) !important;
+}
+
+/* Secondary Panels / Inner Glass Boxes */
+html.glass-blue .bg-slate-100 {
+  background-color: rgba(18, 42, 75, 0.65) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+html.glass-blue .bg-slate-100\/70,
+html.glass-blue .bg-slate-100\/80 {
+  background-color: rgba(18, 42, 75, 0.55) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+html.glass-blue .bg-slate-50\/20,
+html.glass-blue .bg-slate-50\/25,
+html.glass-blue .bg-slate-50\/30,
+html.glass-blue .bg-slate-50\/40,
+html.glass-blue .bg-slate-50\/50,
+html.glass-blue .bg-slate-50\/60,
+html.glass-blue .bg-slate-50\/70,
+html.glass-blue .bg-slate-50\/80 {
+  background-color: rgba(16, 38, 68, 0.5) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Hover States on Surfaces */
+html.glass-blue .hover\:bg-slate-50:hover,
+html.glass-blue .hover\:bg-slate-100:hover,
+html.glass-blue .hover\:bg-white\/50:hover {
+  background-color: rgba(28, 62, 108, 0.65) !important;
+  border-color: rgba(147, 197, 253, 0.35) !important;
+}
+
+/* 3. Borders & Dividers with Subtle Glass Edge */
+html.glass-blue .border-slate-100,
+html.glass-blue .border-slate-200,
+html.glass-blue .border-slate-200\/60,
+html.glass-blue .border-slate-200\/70,
+html.glass-blue .border-slate-200\/80,
+html.glass-blue .border-slate-200\/90 {
+  border-color: rgba(96, 165, 250, 0.2) !important;
+}
+
+html.glass-blue .border-slate-300 {
+  border-color: rgba(147, 197, 253, 0.3) !important;
+}
+
+html.glass-blue .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.glass-blue .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(96, 165, 250, 0.18) !important;
+}
+
+/* 4. Text Contrast & Hierarchy (High Readability) */
+html.glass-blue .text-slate-950,
+html.glass-blue .text-slate-900 {
+  color: #ffffff !important;
+}
+
+html.glass-blue .text-slate-800 {
+  color: #f0f6fc !important;
+}
+
+html.glass-blue .text-slate-700 {
+  color: #dbeafe !important;
+}
+
+html.glass-blue .text-slate-600 {
+  color: #bfdbfe !important;
+}
+
+html.glass-blue .text-slate-500 {
+  color: #93c5fd !important;
+}
+
+html.glass-blue .text-slate-400 {
+  color: #7bb0ea !important;
+}
+
+html.glass-blue .text-slate-300 {
+  color: #cadcf5 !important;
+}
+
+html.glass-blue .hover\:text-slate-900:hover,
+html.glass-blue .group:hover .group-hover\:text-slate-900,
+html.glass-blue .hover\:text-slate-800:hover,
+html.glass-blue .hover\:text-slate-700:hover {
+  color: #ffffff !important;
+}
+
+/* 5. Brand Accent Transformation (Pink/Rose -> Sky & Bright Blue) */
+html.glass-blue .bg-pink-50,
+html.glass-blue .bg-pink-50\/20,
+html.glass-blue .bg-pink-50\/30,
+html.glass-blue .bg-pink-50\/40,
+html.glass-blue .bg-pink-50\/50,
+html.glass-blue .bg-pink-50\/60 {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+}
+
+html.glass-blue .bg-pink-100 {
+  background-color: rgba(56, 189, 248, 0.22) !important;
+}
+
+html.glass-blue .border-pink-100,
+html.glass-blue .border-pink-200,
+html.glass-blue .border-pink-200\/80 {
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+html.glass-blue .text-pink-950,
+html.glass-blue .text-pink-900 {
+  color: #e0f2fe !important;
+}
+
+html.glass-blue .text-pink-800 {
+  color: #bae6fd !important;
+}
+
+html.glass-blue .text-pink-700 {
+  color: #38bdf8 !important;
+}
+
+html.glass-blue .text-pink-600 {
+  color: #38bdf8 !important;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.4));
+}
+
+html.glass-blue .text-pink-500,
+html.glass-blue .text-pink-400 {
+  color: #7dd3fc !important;
+}
+
+html.glass-blue .hover\:text-pink-900:hover,
+html.glass-blue .hover\:text-pink-800:hover,
+html.glass-blue .hover\:text-pink-700:hover {
+  color: #bae6fd !important;
+}
+
+html.glass-blue .hover\:border-pink-300:hover,
+html.glass-blue .group:hover .group-hover\:border-pink-200,
+html.glass-blue .group:hover .group-hover\:border-pink-300 {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+html.glass-blue .group:hover .group-hover\:bg-pink-50,
+html.glass-blue .hover\:bg-pink-50:hover {
+  background-color: rgba(56, 189, 248, 0.18) !important;
+}
+
+html.glass-blue .group:hover .group-hover\:text-pink-700,
+html.glass-blue .group:hover .group-hover\:text-pink-950 {
+  color: #38bdf8 !important;
+}
+
+/* Active Nav Item & Badges */
+html.glass-blue .bg-pink-100.border-pink-200\/80 {
+  background-color: rgba(56, 189, 248, 0.25) !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.28) !important;
+}
+
+/* 6. Buttons in Glass Blue */
+html.glass-blue button.bg-slate-900,
+html.glass-blue a.bg-slate-900 {
+  background-color: rgba(14, 42, 78, 0.85) !important;
+  border: 1px solid rgba(56, 189, 248, 0.38) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(2, 8, 20, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+html.glass-blue button.bg-slate-900:hover,
+html.glass-blue a.bg-slate-900:hover {
+  background-color: rgba(22, 60, 110, 0.95) !important;
+  border-color: rgba(125, 211, 252, 0.65) !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+html.glass-blue button.bg-white,
+html.glass-blue a.bg-white {
+  background-color: rgba(19, 44, 80, 0.6) !important;
+  border: 1px solid rgba(96, 165, 250, 0.28) !important;
+  color: #f0f6fc !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+html.glass-blue button.bg-white:hover,
+html.glass-blue a.bg-white:hover {
+  background-color: rgba(28, 64, 112, 0.75) !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+  color: #ffffff !important;
+}
+
+/* 7. Dark Sections and Cards Adaptation */
+html.glass-blue section.bg-slate-900,
+html.glass-blue div.bg-slate-900.text-white {
+  background-color: rgba(11, 26, 48, 0.85) !important;
+  border: 1px solid rgba(96, 165, 250, 0.25) !important;
+  box-shadow: 0 8px 24px -4px rgba(2, 8, 20, 0.5) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* 8. Input Fields and Forms */
+html.glass-blue input,
+html.glass-blue textarea,
+html.glass-blue select {
+  background-color: rgba(14, 34, 62, 0.65) !important;
+  color: #ffffff !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+
+html.glass-blue input:focus,
+html.glass-blue textarea:focus,
+html.glass-blue select:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25) !important;
+}
+
+html.glass-blue input::placeholder,
+html.glass-blue textarea::placeholder {
+  color: #82a3c7 !important;
+}
+
+/* 9. Header & Footer Adaptation */
+html.glass-blue header {
+  background-color: rgba(10, 24, 44, 0.8) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-color: rgba(96, 165, 250, 0.22) !important;
+}
+
+html.glass-blue header nav {
+  background-color: rgba(16, 38, 68, 0.65) !important;
+  border-color: rgba(96, 165, 250, 0.25) !important;
+}
+
+html.glass-blue footer,
+html.glass-blue footer.bg-slate-950 {
+  background-color: #06111f !important;
+  border-top-color: rgba(96, 165, 250, 0.22) !important;
+}
+
+html.glass-blue footer .border-pink-600 {
+  border-color: #38bdf8 !important;
+}
+
+/* 10. Floating White Logo (Luminous, Floating Effect) */
+html.glass-blue .pars-logo-emblem {
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 16px rgba(186, 230, 253, 0.45));
+}
+
+html.glass-blue .pars-logo-emblem img {
+  filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)) !important;
+}
+
+html.glass-blue .site-bg-logo {
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.75)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.5));
+}
+
+html.glass-blue .site-bg-logo img {
+  filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.6)) !important;
+}
+
+html.glass-blue .pars-logo-emblem svg path {
+  fill: #ffffff !important;
+}
+
+html.glass-blue .pars-logo-emblem svg text {
+  fill: #ffffff !important;
+}
+
+html.glass-blue .pars-logo-title {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 255, 255, 0.35);
+}
+
+html.glass-blue .pars-logo-subtitle {
+  color: rgba(224, 242, 254, 0.9) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* 11. Interactive Visuals, Selection, Animation & Hover Adaptation (Glass Blue: Purple -> White / Light Gray) */
+
+/* 11.1 Selection Rings & Outlines (Luminous White) */
+html.glass-blue .ring-pink-500\/20,
+html.glass-blue .ring-pink-500\/30,
+html.glass-blue .ring-pink-500,
+html.glass-blue .ring-pink-400,
+html.glass-blue .ring-pink-100,
+html.glass-blue .focus\:ring-pink-500:focus {
+  --tw-ring-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 0 0 var(--tw-ring-offset-width, 0px) var(--tw-ring-offset-color, transparent), 0 0 0 calc(3px + var(--tw-ring-offset-width, 0px)) rgba(255, 255, 255, 0.35) !important;
+}
+
+/* 11.2 Active & Selected Node Elements */
+html.glass-blue div.bg-pink-600,
+html.glass-blue button.bg-pink-600 {
+  background-color: #ffffff !important;
+  color: #081322 !important;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.6) !important;
+}
+
+html.glass-blue div.bg-pink-600 svg,
+html.glass-blue button.bg-pink-600 svg {
+  color: #081322 !important;
+}
+
+html.glass-blue .shadow-pink-600\/30 {
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.45) !important;
+}
+
+/* 11.3 Selected Tier / Cards / Badges in Interactive Visuals */
+html.glass-blue .bg-pink-600\/20,
+html.glass-blue button.bg-pink-600\/20 {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.25) !important;
+}
+
+html.glass-blue .bg-pink-900\/60 {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+}
+
+html.glass-blue .border-pink-700\/60 {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+html.glass-blue .bg-pink-500\/20 {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* 11.4 Active Progress Bars & Animation Transitions (Purple -> White / Very Light Gray) */
+html.glass-blue .bg-pink-500 {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55) !important;
+}
+
+html.glass-blue .bg-pink-700 {
+  background-color: rgba(14, 42, 78, 0.9) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  color: #ffffff !important;
+}
+
+html.glass-blue .from-pink-600.to-pink-400,
+html.glass-blue .bg-gradient-to-l.from-pink-600.to-pink-400 {
+  background: linear-gradient(to left, #ffffff, #e2e8f0) !important;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6) !important;
+}
+
+html.glass-blue .bg-pink-600.animate-pulse,
+html.glass-blue span.bg-pink-600.animate-pulse {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8) !important;
+}
+
+/* 11.5 Selected / Active Labels, Subtitles & Highlight Text */
+html.glass-blue .text-pink-300,
+html.glass-blue .text-pink-400 {
+  color: #ffffff !important;
+}
+
+html.glass-blue .text-pink-200 {
+  color: #f1f5f9 !important;
+}
+
+/* 11.6 Passed / Completed Stages in Visuals */
+html.glass-blue .border-pink-500\/40 {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+html.glass-blue .border-pink-500 {
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* 11.7 Hover States (Borders, Backgrounds, Text) */
+html.glass-blue .hover\:border-pink-300:hover,
+html.glass-blue .hover\:border-pink-500:hover,
+html.glass-blue .hover\:border-pink-500\/50:hover,
+html.glass-blue .hover\:border-pink-500\/30:hover,
+html.glass-blue .group:hover .group-hover\:border-pink-200,
+html.glass-blue .group:hover .group-hover\:border-pink-300,
+html.glass-blue .group:hover .group-hover\:border-pink-500\/30,
+html.glass-blue .group:hover .group-hover\:border-pink-500\/50 {
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+html.glass-blue .group:hover .group-hover\:bg-pink-600,
+html.glass-blue .hover\:bg-pink-600:hover,
+html.glass-blue .hover\:bg-pink-500:hover {
+  background-color: #ffffff !important;
+  color: #081322 !important;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.4) !important;
+}
+
+html.glass-blue .group:hover .group-hover\:bg-pink-600 svg,
+html.glass-blue .hover\:bg-pink-600:hover svg,
+html.glass-blue .hover\:bg-pink-500:hover svg {
+  color: #081322 !important;
+}
+
+html.glass-blue .group:hover .group-hover\:bg-pink-400 {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9) !important;
+}
+
+html.glass-blue .group:hover .group-hover\:bg-pink-50,
+html.glass-blue .hover\:bg-pink-50:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.glass-blue .hover\:text-pink-900:hover,
+html.glass-blue .hover\:text-pink-800:hover,
+html.glass-blue .hover\:text-pink-700:hover,
+html.glass-blue .hover\:text-pink-300:hover,
+html.glass-blue .group:hover .group-hover\:text-pink-950,
+html.glass-blue .group:hover .group-hover\:text-pink-700,
+html.glass-blue .group:hover .group-hover\:text-pink-300,
+html.glass-blue .group:hover .group-hover\:text-pink-200 {
+  color: #ffffff !important;
+}
+
+/* 11.8 Connected System Visual SVG Lines & Center Hub */
+html.glass-blue .active-system-line,
+html.glass-blue svg line[stroke="#DB2777"] {
+  stroke: #ffffff !important;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)) !important;
+}
+
+html.glass-blue div.bg-gradient-to-br.from-pink-600.to-pink-700 {
+  background: linear-gradient(135deg, rgba(14, 42, 78, 0.95), rgba(10, 26, 50, 0.95)) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.3) !important;
+}
+
+/* 11.9 Interactive Charts (ChatGraphVisual & Recharts) */
+html.glass-blue .recharts-line path.recharts-line-curve {
+  stroke: #ffffff !important;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)) !important;
+}
+
+html.glass-blue .recharts-line-dot {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+html.glass-blue .recharts-active-dot circle {
+  fill: #ffffff !important;
+  stroke: #e2e8f0 !important;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) !important;
+}
+
+html.glass-blue .recharts-default-tooltip .recharts-tooltip-item {
+  color: #ffffff !important;
+}
+
+html.glass-blue .recharts-bar-rectangles path[fill="#db2777"],
+html.glass-blue .recharts-bar-rectangle:first-child path {
+  fill: #ffffff !important;
+}
+
+html.glass-blue button.text-pink-600 {
+  color: #081322 !important;
+  background-color: #ffffff !important;
+}
+
+/* 12. Chatbot in Glass Blue */
+html.glass-blue .fixed.bottom-5 button.bg-slate-900,
+html.glass-blue .fixed.bottom-6 button.bg-slate-900 {
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.4) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+
+

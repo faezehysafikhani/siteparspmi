@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#0b1120" />
+    </linearGradient>
+
+    <!-- Glowing Accents -->
+    <radialGradient id="pinkGlow" cx="70%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#be185d" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#be185d" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blueGlow" cx="25%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Rack Chassis Gradient -->
+    <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="15%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="85%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <!-- Server Blade Gradient -->
+    <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="activeBladeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e1e38" />
+      <stop offset="50%" stop-color="#2a1b38" />
+      <stop offset="100%" stop-color="#1e1e38" />
+    </linearGradient>
+
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1200" height="700" fill="url(#bgGrad)" />
+  <rect width="1200" height="700" fill="url(#pinkGlow)" />
+  <rect width="1200" height="700" fill="url(#blueGlow)" />
+
+  <!-- Perspective Grid Pattern -->
+  <g opacity="0.12" stroke="#38bdf8" stroke-width="1">
+    <line x1="0" y1="520" x2="1200" y2="520" />
+    <line x1="0" y1="560" x2="1200" y2="560" />
+    <line x1="0" y1="610" x2="1200" y2="610" />
+    <line x1="0" y1="670" x2="1200" y2="670" />
+    <line x1="100" y1="700" x2="350" y2="480" />
+    <line x1="250" y1="700" x2="430" y2="480" />
+    <line x1="450" y1="700" x2="520" y2="480" />
+    <line x1="750" y1="700" x2="680" y2="480" />
+    <line x1="950" y1="700" x2="770" y2="480" />
+    <line x1="1100" y1="700" x2="850" y2="480" />
+  </g>
+
+  <!-- Left Server Rack -->
+  <g transform="translate(140, 70)" filter="url(#softShadow)">
+    <!-- Outer Frame -->
+    <rect x="0" y="0" width="280" height="520" rx="14" fill="url(#chassisGrad)" stroke="#475569" stroke-width="2" />
+    <!-- Rack Rails -->
+    <rect x="14" y="24" width="12" height="472" rx="4" fill="#0b0f19" />
+    <rect x="254" y="24" width="12" height="472" rx="4" fill="#0b0f19" />
+
+    <!-- Top PDU / Power Management Unit -->
+    <g transform="translate(32, 28)">
+      <rect width="216" height="34" rx="6" fill="#0b0f19" stroke="#334155" stroke-width="1" />
+      <circle cx="16" cy="17" r="4" fill="#10b981" filter="url(#neonGlow)" />
+      <circle cx="28" cy="17" r="4" fill="#10b981" />
+      <circle cx="40" cy="17" r="4" fill="#38bdf8" />
+      <text x="60" y="21" fill="#94a3b8" font-size="10" font-family="monospace" font-weight="bold">PARS-PDU-01 // 230V OK</text>
+      <rect x="175" y="10" width="30" height="14" rx="2" fill="#1e293b" stroke="#475569" />
+      <text x="182" y="21" fill="#10b981" font-size="9" font-family="monospace">99%</text>
+    </g>
+
+    <!-- Blade 1: High-Speed Core Application Gateway -->
+    <g transform="translate(32, 72)">
+      <rect width="216" height="42" rx="6" fill="url(#activeBladeGrad)" stroke="#db2777" stroke-width="1.5" />
+      <!-- Drive Caddies -->
+      <rect x="10" y="8" width="14" height="26" rx="2" fill="#090d16" stroke="#475569" />
+      <rect x="28" y="8" width="14" height="26" rx="2" fill="#090d16" stroke="#475569" />
+      <rect x="46" y="8" width="14" height="26" rx="2" fill="#090d16" stroke="#475569" />
+      <circle cx="17" cy="30" r="1.5" fill="#10b981" />
+      <circle cx="35" cy="30" r="1.5" fill="#10b981" />
+      <circle cx="53" cy="30" r="1.5" fill="#f59e0b" />
+      <!-- Network Activity Ports -->
+      <g transform="translate(70, 10)">
+        <rect width="22" height="12" rx="2" fill="#0b0f19" stroke="#64748b" />
+        <rect x="26" width="22" height="12" rx="2" fill="#0b0f19" stroke="#64748b" />
+        <line x1="8" y1="16" x2="8" y2="28" stroke="#06b6d4" stroke-width="2" />
+        <line x1="34" y1="16" x2="34" y2="28" stroke="#ec4899" stroke-width="2" />
+      </g>
+      <text x="125" y="22" fill="#f1f5f9" font-size="11" font-family="sans-serif" font-weight="700">API GATEWAY</text>
+      <text x="125" y="33" fill="#ec4899" font-size="8" font-family="monospace">PARS CORE ENGINE</text>
+      <circle cx="202" cy="21" r="5" fill="#ec4899" filter="url(#neonGlow)" />
+    </g>
+
+    <!-- Blade 2: High Performance Database Cluster -->
+    <g transform="translate(32, 122)">
+      <rect width="216" height="52" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <!-- 8 NVMe Arrays -->
+      <g transform="translate(10, 8)">
+        <rect x="0" y="0" width="11" height="36" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="0.5" />
+        <rect x="14" y="0" width="11" height="36" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="0.5" />
+        <rect x="28" y="0" width="11" height="36" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="0.5" />
+        <rect x="42" y="0" width="11" height="36" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="0.5" />
+        <circle cx="5.5" cy="30" r="1.5" fill="#38bdf8" />
+        <circle cx="19.5" cy="30" r="1.5" fill="#38bdf8" />
+        <circle cx="33.5" cy="30" r="1.5" fill="#10b981" />
+        <circle cx="47.5" cy="30" r="1.5" fill="#38bdf8" />
+      </g>
+      <text x="75" y="24" fill="#f8fafc" font-size="11" font-family="sans-serif" font-weight="700">DATABASE CLUSTER</text>
+      <text x="75" y="38" fill="#38bdf8" font-size="9" font-family="monospace">NVMe RAID-10 / ZERO LOSS</text>
+      <!-- Activity Indicator -->
+      <path d="M 180 26 L 186 18 L 192 32 L 198 22 L 204 26" fill="none" stroke="#10b981" stroke-width="1.5" />
+    </g>
+
+    <!-- Blade 3: Security & Firewall Matrix -->
+    <g transform="translate(32, 182)">
+      <rect width="216" height="42" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <rect x="10" y="10" width="22" height="22" rx="4" fill="#1e293b" />
+      <!-- Lock Icon -->
+      <path d="M 17 21 L 17 19 A 4 4 0 0 1 25 19 L 25 21 Z" fill="none" stroke="#f59e0b" stroke-width="1.5" />
+      <rect x="15" y="21" width="12" height="8" rx="1.5" fill="#f59e0b" />
+      <text x="42" y="22" fill="#e2e8f0" font-size="10" font-family="sans-serif" font-weight="700">CIS HARDENED FIREWALL</text>
+      <text x="42" y="33" fill="#10b981" font-size="8" font-family="monospace">PORT 443 / TLS 1.3 ENFORCED</text>
+      <circle cx="198" cy="21" r="3.5" fill="#10b981" />
+    </g>
+
+    <!-- Blade 4: Automated Backup & Archive Storage -->
+    <g transform="translate(32, 232)">
+      <rect width="216" height="42" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <circle cx="22" cy="21" r="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+      <path d="M 18 21 L 22 25 L 27 17" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" />
+      <text x="42" y="22" fill="#e2e8f0" font-size="10" font-family="sans-serif" font-weight="700">BACKUP VAULT DAEMON</text>
+      <text x="42" y="33" fill="#94a3b8" font-size="8" font-family="monospace">DIFF DAILY // FULL SNAPSHOT</text>
+      <rect x="175" y="14" width="30" height="14" rx="3" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="0.8" />
+      <text x="180" y="24" fill="#10b981" font-size="8" font-family="monospace" font-weight="bold">SYNC</text>
+    </g>
+
+    <!-- Server Blade Stack 5-9 (Repetitive High-Density Enterprise Blades) -->
+    <g transform="translate(32, 282)">
+      <rect width="216" height="34" rx="4" fill="#0b0f19" stroke="#1e293b" />
+      <circle cx="15" cy="17" r="2" fill="#10b981" /><circle cx="23" cy="17" r="2" fill="#10b981" /><circle cx="31" cy="17" r="2" fill="#38bdf8" />
+      <text x="45" y="21" fill="#64748b" font-size="9" font-family="monospace">NODE-WORKER-01 // IDLE 2%</text>
+    </g>
+    <g transform="translate(32, 322)">
+      <rect width="216" height="34" rx="4" fill="#0b0f19" stroke="#1e293b" />
+      <circle cx="15" cy="17" r="2" fill="#10b981" /><circle cx="23" cy="17" r="2" fill="#38bdf8" /><circle cx="31" cy="17" r="2" fill="#10b981" />
+      <text x="45" y="21" fill="#64748b" font-size="9" font-family="monospace">NODE-WORKER-02 // IDLE 3%</text>
+    </g>
+    <g transform="translate(32, 362)">
+      <rect width="216" height="34" rx="4" fill="#0b0f19" stroke="#1e293b" />
+      <circle cx="15" cy="17" r="2" fill="#10b981" /><circle cx="23" cy="17" r="2" fill="#10b981" /><circle cx="31" cy="17" r="2" fill="#10b981" />
+      <text x="45" y="21" fill="#64748b" font-size="9" font-family="monospace">NODE-REPORTING // BUSY 14%</text>
+    </g>
+    <g transform="translate(32, 402)">
+      <rect width="216" height="34" rx="4" fill="#0b0f19" stroke="#1e293b" />
+      <circle cx="15" cy="17" r="2" fill="#10b981" /><circle cx="23" cy="17" r="2" fill="#f59e0b" /><circle cx="31" cy="17" r="2" fill="#38bdf8" />
+      <text x="45" y="21" fill="#64748b" font-size="9" font-family="monospace">NODE-INTEGRATION // REST API</text>
+    </g>
+    <g transform="translate(32, 442)">
+      <rect width="216" height="42" rx="4" fill="#090d16" stroke="#334155" />
+      <text x="14" y="26" fill="#be185d" font-size="11" font-family="sans-serif" font-weight="bold">PARS PMIS INFRASTRUCTURE</text>
+      <text x="165" y="26" fill="#10b981" font-size="10" font-family="monospace">ONLINE</text>
+    </g>
+  </g>
+
+  <!-- Right Floating Architectural Blueprint / Topology Glass Dashboard -->
+  <g transform="translate(480, 80)" filter="url(#softShadow)">
+    <!-- Glass Panel Background -->
+    <rect width="580" height="500" rx="20" fill="#0f172a" fill-opacity="0.88" stroke="#334155" stroke-width="1.5" />
+    <rect width="580" height="500" rx="20" fill="none" stroke="url(#pinkGlow)" stroke-width="2" />
+
+    <!-- Header Bar -->
+    <g transform="translate(24, 24)">
+      <rect width="36" height="36" rx="8" fill="#be185d" fill-opacity="0.2" stroke="#db2777" stroke-width="1" />
+      <!-- Server Icon -->
+      <path d="M 12 14 L 24 14 M 12 18 L 24 18 M 12 22 L 24 22" stroke="#f472b6" stroke-width="2" stroke-linecap="round" />
+      <text x="48" y="18" fill="#ffffff" font-size="15" font-family="sans-serif" font-weight="700">Enterprise Deployment Architecture</text>
+      <text x="48" y="32" fill="#94a3b8" font-size="11" font-family="monospace">Pars Project Management Core Infrastructure</text>
+
+      <g transform="translate(430, 4)">
+        <rect width="100" height="26" rx="13" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1" />
+        <circle cx="14" cy="13" r="3.5" fill="#10b981" filter="url(#neonGlow)" />
+        <text x="24" y="17" fill="#34d399" font-size="10" font-family="sans-serif" font-weight="bold">99.9% UPTIME</text>
+      </g>
+    </g>
+
+    <!-- Divider -->
+    <line x1="24" y1="78" x2="556" y2="78" stroke="#1e293b" stroke-width="1.5" />
+
+    <!-- 4 Key Infrastructure Metric Blocks -->
+    <g transform="translate(24, 96)">
+      <!-- Metric 1: CPU & RAM -->
+      <g>
+        <rect width="124" height="68" rx="10" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1" />
+        <text x="12" y="20" fill="#94a3b8" font-size="10" font-family="sans-serif">Hardware Sizing</text>
+        <text x="12" y="42" fill="#f8fafc" font-size="16" font-family="monospace" font-weight="bold">32 Core</text>
+        <text x="12" y="58" fill="#38bdf8" font-size="10" font-family="sans-serif">64 GB RAM ECC</text>
+      </g>
+
+      <!-- Metric 2: Latency -->
+      <g transform="translate(136, 0)">
+        <rect width="124" height="68" rx="10" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1" />
+        <text x="12" y="20" fill="#94a3b8" font-size="10" font-family="sans-serif">Network Latency</text>
+        <text x="12" y="42" fill="#10b981" font-size="16" font-family="monospace" font-weight="bold">&lt; 4 ms</text>
+        <text x="12" y="58" fill="#94a3b8" font-size="10" font-family="sans-serif">Intranet 10Gbps</text>
+      </g>
+
+      <!-- Metric 3: Encryption -->
+      <g transform="translate(272, 0)">
+        <rect width="124" height="68" rx="10" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1" />
+        <text x="12" y="20" fill="#94a3b8" font-size="10" font-family="sans-serif">Security Level</text>
+        <text x="12" y="42" fill="#ec4899" font-size="15" font-family="monospace" font-weight="bold">TLS 1.3</text>
+        <text x="12" y="58" fill="#ec4899" font-size="10" font-family="sans-serif">CIS Benchmark</text>
+      </g>
+
+      <!-- Metric 4: Disaster Recovery -->
+      <g transform="translate(408, 0)">
+        <rect width="124" height="68" rx="10" fill="#1e293b" fill-opacity="0.6" stroke="#334155" stroke-width="1" />
+        <text x="12" y="20" fill="#94a3b8" font-size="10" font-family="sans-serif">Disaster RTO</text>
+        <text x="12" y="42" fill="#f59e0b" font-size="16" font-family="monospace" font-weight="bold">&lt; 2 Hours</text>
+        <text x="12" y="58" fill="#10b981" font-size="10" font-family="sans-serif">RPO ≈ 0 min</text>
+      </g>
+    </g>
+
+    <!-- Topology Interactive Pipeline Schema -->
+    <g transform="translate(24, 185)">
+      <rect width="532" height="180" rx="12" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+      <text x="16" y="24" fill="#94a3b8" font-size="11" font-family="sans-serif" font-weight="bold">Deployment Topology Pipeline</text>
+
+      <!-- Stage 1: Load Balancer -->
+      <g transform="translate(20, 42)">
+        <rect width="105" height="110" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" />
+        <circle cx="52" cy="30" r="14" fill="#0284c7" fill-opacity="0.25" />
+        <path d="M 44 30 L 60 30 M 52 22 L 52 38" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+        <text x="52" y="62" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">Reverse Proxy</text>
+        <text x="52" y="76" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Nginx / SSL</text>
+        <rect x="20" y="86" width="65" height="14" rx="3" fill="#10b981" fill-opacity="0.2" />
+        <text x="52" y="96" fill="#34d399" font-size="8" font-family="monospace" text-anchor="middle">PORT 443</text>
+      </g>
+
+      <!-- Connecting Arrow 1 -->
+      <path d="M 125 97 L 155 97" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 2" />
+      <polygon points="155,94 161,97 155,100" fill="#38bdf8" />
+
+      <!-- Stage 2: Application Cluster -->
+      <g transform="translate(162, 42)">
+        <rect width="105" height="110" rx="8" fill="#1e293b" stroke="#db2777" stroke-width="1.5" />
+        <circle cx="52" cy="30" r="14" fill="#be185d" fill-opacity="0.25" />
+        <path d="M 45 28 L 52 23 L 59 28 L 59 36 L 52 40 L 45 36 Z" stroke="#f472b6" stroke-width="1.8" fill="none" />
+        <text x="52" y="62" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">Pars Engine</text>
+        <text x="52" y="76" fill="#f472b6" font-size="9" font-family="monospace" text-anchor="middle">Node / Express</text>
+        <rect x="20" y="86" width="65" height="14" rx="3" fill="#db2777" fill-opacity="0.2" />
+        <text x="52" y="96" fill="#f472b6" font-size="8" font-family="monospace" text-anchor="middle">PORT 3000</text>
+      </g>
+
+      <!-- Connecting Arrow 2 -->
+      <path d="M 267 97 L 297 97" stroke="#db2777" stroke-width="2" stroke-dasharray="4 2" />
+      <polygon points="297,94 303,97 297,100" fill="#db2777" />
+
+      <!-- Stage 3: Database Engine -->
+      <g transform="translate(304, 42)">
+        <rect width="105" height="110" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2" />
+        <circle cx="52" cy="30" r="14" fill="#059669" fill-opacity="0.25" />
+        <ellipse cx="52" cy="24" rx="10" ry="3.5" stroke="#34d399" stroke-width="1.5" fill="none" />
+        <path d="M 42 24 L 42 34 A 10 3.5 0 0 0 62 34 L 62 24" stroke="#34d399" stroke-width="1.5" fill="none" />
+        <text x="52" y="62" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">Data Store</text>
+        <text x="52" y="76" fill="#34d399" font-size="9" font-family="monospace" text-anchor="middle">SQL / Collation</text>
+        <rect x="20" y="86" width="65" height="14" rx="3" fill="#10b981" fill-opacity="0.2" />
+        <text x="52" y="96" fill="#34d399" font-size="8" font-family="monospace" text-anchor="middle">ENCRYPTED</text>
+      </g>
+
+      <!-- Connecting Arrow 3 -->
+      <path d="M 409 97 L 439 97" stroke="#10b981" stroke-width="2" stroke-dasharray="4 2" />
+      <polygon points="439,94 445,97 439,100" fill="#10b981" />
+
+      <!-- Stage 4: ERP & BI Web Services -->
+      <g transform="translate(446, 42)">
+        <rect width="72" height="110" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2" />
+        <circle cx="36" cy="30" r="14" fill="#d97706" fill-opacity="0.25" />
+        <path d="M 30 30 L 42 30 M 36 24 L 42 30 L 36 36" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <text x="36" y="62" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">ERP Sync</text>
+        <text x="36" y="76" fill="#fbbf24" font-size="9" font-family="monospace" text-anchor="middle">REST API</text>
+        <rect x="10" y="86" width="52" height="14" rx="3" fill="#f59e0b" fill-opacity="0.2" />
+        <text x="36" y="96" fill="#fbbf24" font-size="8" font-family="monospace" text-anchor="middle">JSON/ETL</text>
+      </g>
+    </g>
+
+    <!-- Bottom Status Verification Strip -->
+    <g transform="translate(24, 385)">
+      <rect width="532" height="85" rx="10" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="1" />
+      <g transform="translate(16, 16)">
+        <circle cx="10" cy="10" r="6" fill="#10b981" />
+        <text x="24" y="14" fill="#f1f5f9" font-size="12" font-family="sans-serif" font-weight="bold">System Verification Checksum: PASSED</text>
+        <text x="24" y="32" fill="#94a3b8" font-size="10" font-family="sans-serif">All 5 deployment stages validated for production traffic. Ready for client data ingestion.</text>
+        <text x="24" y="48" fill="#be185d" font-size="10" font-family="monospace" font-weight="bold">PARS PMIS v4.8-ENTERPRISE // LICENSE VERIFIED</text>
+      </g>
+    </g>
+  </g>
+</svg>
